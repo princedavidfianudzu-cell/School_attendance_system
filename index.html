@@ -1,279 +1,143 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mark Attendance | Roll Call</title>
-  <link rel="stylesheet" href="style1.css" />
+    <title>Roll Call</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="layout">
 
-    
-    <aside class="sidebar">
-      <div class="brand">
+    <!-- LOGIN PAGE -->
+    <div class="login">
 
-        <div>
-          <div class="brand-name">Roll Call</div>
-          <div class="brand-sub">Attendance manager</div>
+        <h2>Welcome back</h2>
+        <p>Sign in to your lecturer account</p>
+
+        <form>
+            <label>Username or email</label>
+            <input type="text" placeholder="lecturer@school.com">
+
+            <label>Password</label>
+
+            <div class="password">
+                <input type="password" placeholder="Enter your password">
+                <button type="button" class="show">Show</button>
+            </div>
+
+            <input type="checkbox" checked> Remember me
+
+            <a href="#dashboard" class="login-btn">Log in</a>
+        </form>
+
+        <p class="demo">Demo account: lecturer / admin123</p>
+
+    </div>
+
+
+    <!-- DASHBOARD PAGE -->
+    <div class="dashboard" id="dashboard">
+
+        <div class="sidebar">
+
+            <h2>Attendance</h2>
+            <small>Attendance manager</small>
+
+            <ul>
+                <li>Dashboard</li>
+                <li>Students</li>
+                <li>Classes</li>
+                <li>Mark attendance</li>
+                <li>Records</li>
+                <li>Reports</li>
+                <li>Backup & restore</li>
+                <li>Settings</li>
+            </ul>
+
+            <div class="profile">
+                <h4>AO &nbsp; Mrs. Owusu</h4>
+                <small>Lecturer</small>
+            </div>
+
+            <p class="logout">Log out</p>
+
         </div>
-      </div>
 
-      <nav class="nav">
-        <a href="#" class="nav-item">Dashboard</a>
-        <a href="#" class="nav-item">Students</a>
-        <a href="#" class="nav-item">Classes</a>
-        <a href="#" class="nav-item active">Mark attendance</a>
-        <a href="#" class="nav-item">Records</a>
-        <a href="#" class="nav-item">Reports</a>
-        <a href="#" class="nav-item">Backup &amp; restore</a>
-        <a href="#" class="nav-item">Settings</a>
-      </nav>
 
-      <div class="user-card">
-        <div class="avatar">AO</div>
-        <div>
-          <div class="user-name">Mrs. Owusu</div>
-          <div class="user-role">Lecturer</div>
+        <div class="main">
+
+            <div class="heading">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Date not available</p>
+                </div>
+
+                <button>Mark attendance</button>
+            </div>
+
+
+            <div class="boxes">
+
+                <div class="box">
+                    <p>Total students</p>
+                    <h2>—</h2>
+                    <small>Registered</small>
+                </div>
+
+                <div class="box">
+                    <p>Total classes</p>
+                    <h2>—</h2>
+                    <small>With teachers assigned</small>
+                </div>
+
+                <div class="box">
+                    <p>Present today</p>
+                    <h2>—</h2>
+                    <small>Students</small>
+                </div>
+
+                <div class="box">
+                    <p>Absent today</p>
+                    <h2>—</h2>
+                    <small>Students</small>
+                </div>
+
+                <div class="box">
+                    <p>Late today</p>
+                    <h2>—</h2>
+                    <small>Students</small>
+                </div>
+
+                <div class="box">
+                    <p>Overall attendance</p>
+                    <h2>—</h2>
+                    <small>All recorded days</small>
+                </div>
+            </div>
+
+            <div class="bottom">
+                <div class="weekly">
+                    <h3>Weekly attendance</h3>
+                    <p>School-wide, Monday to Friday</p>
+
+                    <div class="days">
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                    </div>
+                </div>
+
+                <div class="alerts">
+                    <h3>Low-attendance alerts</h3>
+                    <p>Students below 75%</p>
+
+                    <div class="no-alert">
+                        No alerts
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-      <a href="#" class="logout">Log out</a>
-    </aside>
-
-    
-    <main class="main">
-      <header class="page-header">
-        <h1>Mark attendance</h1>
-        <p>Pick a class and date, then set each student's status.</p>
-      </header>
-
-      <section class="card filters">
-        <div class="field">
-          <label for="class">Class</label>
- 
-          <input type="text" id="class"/>
-          
-        </div>
-        <div class="field">
-          <label for="dateInput">Date</label>
-          <input type="date" id="dateInput" value="date" />
-        </div>
-        <div class="field grow">
-          <label for="searchInput">Search students</label>
-          <input type="search" id="searchInput" placeholder="Name or student ID" />
-        </div>
-      </section>
-
-      <div class="toolbar">
-        <div class="summary">
-          <span class="pill present">Present <strong data-count="present">0</strong></span>
-          <span class="pill absent">Absent <strong data-count="absent">0</strong></span>
-          <span class="pill late">Late <strong data-count="late">0</strong></span>
-          <span class="pill excused">Excused <strong data-count="excused">0</strong></span>
-        </div>
-        <div class="actions">
-          <button id="markAllPresent" class="btn btn-outline">Mark all present</button>
-          <button id="saveBtn" class="btn btn-primary">Save attendance</button>
-        </div>
-      </div>
-
-      <section class="card table-card">
-        <table>
-          <thead>
-            <tr>
-              <th>No.</th>
-              <th>Student</th>
-              <th>Status</th>
-              <th>Note</th>
-            </tr>
-          </thead>
-          <tbody id="attendanceBody">
-            <tr data-status="present">
-              <td class="num">1</td>
-              <td>
-                <div class="student">
-                  <div class="avatar">AM</div>
-                  <div>
-                    <div class="s-name">Ama Mensah</div>
-                    <div class="s-id">S001</div>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <div class="status-group">
-                  <button class="status-btn" data-status="present">Present</button>
-                  <button class="status-btn" data-status="absent">Absent</button>
-                  <button class="status-btn" data-status="late">Late</button>
-                  <button class="status-btn" data-status="excused">Excused</button>
-                </div>
-              </td>
-              <td><input type="text" class="note" placeholder="Add a note" /></td>
-            </tr>
-
-            <tr data-status="absent">
-              <td class="num">2</td>
-              <td>
-                <div class="student">
-                  <div class="avatar">KA</div>
-                  <div>
-                    <div class="s-name">Kofi Asante</div>
-                    <div class="s-id">S002</div>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <div class="status-group">
-                  <button class="status-btn" data-status="present">Present</button>
-                  <button class="status-btn" data-status="absent">Absent</button>
-                  <button class="status-btn" data-status="late">Late</button>
-                  <button class="status-btn" data-status="excused">Excused</button>
-                </div>
-              </td>
-              <td><input type="text" class="note" placeholder="Add a note" /></td>
-            </tr>
-
-            <tr data-status="late">
-              <td class="num">3</td>
-              <td>
-                <div class="student">
-                  <div class="avatar">EA</div>
-                  <div>
-                    <div class="s-name">Esi Appiah</div>
-                    <div class="s-id">S003</div>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <div class="status-group">
-                  <button class="status-btn" data-status="present">Present</button>
-                  <button class="status-btn" data-status="absent">Absent</button>
-                  <button class="status-btn" data-status="late">Late</button>
-                  <button class="status-btn" data-status="excused">Excused</button>
-                </div>
-              </td>
-              <td><input type="text" class="note" placeholder="Add a note" /></td>
-            </tr>
-
-            <tr data-status="present">
-              <td class="num">4</td>
-              <td>
-                <div class="student">
-                  <div class="avatar">KB</div>
-                  <div>
-                    <div class="s-name">Kwame Boateng</div>
-                    <div class="s-id">S004</div>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <div class="status-group">
-                  <button class="status-btn" data-status="present">Present</button>
-                  <button class="status-btn" data-status="absent">Absent</button>
-                  <button class="status-btn" data-status="late">Late</button>
-                  <button class="status-btn" data-status="excused">Excused</button>
-                </div>
-              </td>
-              <td><input type="text" class="note" placeholder="Add a note" /></td>
-            </tr>
-
-            <tr data-status="present">
-              <td class="num">5</td>
-              <td>
-                <div class="student">
-                  <div class="avatar">AO</div>
-                  <div>
-                    <div class="s-name">Abena Osei</div>
-                    <div class="s-id">S005</div>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <div class="status-group">
-                  <button class="status-btn" data-status="present">Present</button>
-                  <button class="status-btn" data-status="absent">Absent</button>
-                  <button class="status-btn" data-status="late">Late</button>
-                  <button class="status-btn" data-status="excused">Excused</button>
-                </div>
-              </td>
-              <td><input type="text" class="note" placeholder="Add a note" /></td>
-            </tr>
-
-            <tr data-status="present">
-              <td class="num">6</td>
-              <td>
-                <div class="student">
-                  <div class="avatar">NO</div>
-                  <div>
-                    <div class="s-name">Nana Ofori</div>
-                    <div class="s-id">S006</div>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <div class="status-group">
-                  <button class="status-btn" data-status="present">Present</button>
-                  <button class="status-btn" data-status="absent">Absent</button>
-                  <button class="status-btn" data-status="late">Late</button>
-                  <button class="status-btn" data-status="excused">Excused</button>
-                </div>
-              </td>
-              <td><input type="text" class="note" placeholder="Add a note" /></td>
-            </tr>
-
-            <tr data-status="excused">
-              <td class="num">7</td>
-              <td>
-                <div class="student">
-                  <div class="avatar">AT</div>
-                  <div>
-                    <div class="s-name">Akosua Tetteh</div>
-                    <div class="s-id">S007</div>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <div class="status-group">
-                  <button class="status-btn" data-status="present">Present</button>
-                  <button class="status-btn" data-status="absent">Absent</button>
-                  <button class="status-btn" data-status="late">Late</button>
-                  <button class="status-btn" data-status="excused">Excused</button>
-                </div>
-              </td>
-              <td><input type="text" class="note" placeholder="Add a note" /></td>
-            </tr>
-
-            <tr data-status="present">
-              <td class="num">8</td>
-              <td>
-                <div class="student">
-                  <div class="avatar">KD</div>
-                  <div>
-                    <div class="s-name">Kojo Addo</div>
-                    <div class="s-id">S008</div>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <div class="status-group">
-                  <button class="status-btn" data-status="present">Present</button>
-                  <button class="status-btn" data-status="absent">Absent</button>
-                  <button class="status-btn" data-status="late">Late</button>
-                  <button class="status-btn" data-status="excused">Excused</button>
-                </div>
-              </td>
-              <td><input type="text" class="note" placeholder="Add a note" /></td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <div class="tip">
-        Tip: tap "Mark all present" first, then change only the students who were absent, late or excused.
-      </div>
-    </main>
-  </div>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
 </body>
 </html>
-    
