@@ -1,143 +1,471 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Roll Call</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <div id="toast" class="toast"></div>
+
     <!-- LOGIN PAGE -->
-    <div class="login">
+    <div class="login-page" id="loginPage">
+        <div class="login">
+            <h2>Welcome back</h2>
+            <p>Sign in to your lecturer account</p>
 
-        <h2>Welcome back</h2>
-        <p>Sign in to your lecturer account</p>
-
-        <form>
             <label>Username or email</label>
-            <input type="text" placeholder="lecturer@school.com">
+            <input type="text" id="loginUser" placeholder="lecturer@school.com">
 
             <label>Password</label>
-
             <div class="password">
-                <input type="password" placeholder="Enter your password">
-                <button type="button" class="show">Show</button>
+                <input type="password" id="loginPass" placeholder="Enter your password">
+                <button type="button" class="show" id="showBtn">Show</button>
             </div>
 
-            <input type="checkbox" checked> Remember me
+            <label class="check"><input type="checkbox" id="loginRemember"> Remember me</label>
 
-            <a href="#dashboard" class="login-btn">Log in</a>
-        </form>
+            <p class="error hidden" id="loginError"></p>
+            <button class="login-btn" id="loginBtn">Log in</button>
 
-        <p class="demo">Demo account: lecturer / admin123</p>
-
+            <p class="demo">Demo account: lecturer / admin123</p>
+        </div>
     </div>
 
 
-    <!-- DASHBOARD PAGE -->
-    <div class="dashboard" id="dashboard">
+    <!-- APP (shown after login) -->
+    <div class="container hidden" id="app">
 
-        <div class="sidebar">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
 
-            <h2>Attendance</h2>
-            <small>Attendance manager</small>
+            <div class="logo">
+                <div class="logo-icon">✓</div>
+                <div>
+                    <h2>Roll Call</h2>
+                    <p>Attendance manager</p>
+                </div>
+            </div>
 
-            <ul>
-                <li>Dashboard</li>
-                <li>Students</li>
-                <li>Classes</li>
-                <li>Mark attendance</li>
-                <li>Records</li>
-                <li>Reports</li>
-                <li>Backup & restore</li>
-                <li>Settings</li>
-            </ul>
+            <nav class="menu">
+                <a href="#" data-page="dashboard">▦ <span>Dashboard</span></a>
+                <a href="#" data-page="students">♧ <span>Students</span></a>
+                <a href="#" data-page="classes">▣ <span>Classes</span></a>
+                <a href="#" data-page="attendance">☑ <span>Mark attendance</span></a>
+                <a href="#" data-page="records">▤ <span>Records</span></a>
+                <a href="#" data-page="reports">▥ <span>Reports</span></a>
+                <a href="#" data-page="backup">⇩ <span>Backup &amp; restore</span></a>
+                <a href="#" data-page="settings">☷ <span>Settings</span></a>
+            </nav>
 
             <div class="profile">
-                <h4>AO &nbsp; Mrs. Owusu</h4>
-                <small>Lecturer</small>
-            </div>
-
-            <p class="logout">Log out</p>
-
-        </div>
-
-
-        <div class="main">
-
-            <div class="heading">
+                <div class="avatar" id="avatar">L</div>
                 <div>
-                    <h1>Dashboard</h1>
-                    <p>Date not available</p>
-                </div>
-
-                <button>Mark attendance</button>
-            </div>
-
-
-            <div class="boxes">
-
-                <div class="box">
-                    <p>Total students</p>
-                    <h2>—</h2>
-                    <small>Registered</small>
-                </div>
-
-                <div class="box">
-                    <p>Total classes</p>
-                    <h2>—</h2>
-                    <small>With teachers assigned</small>
-                </div>
-
-                <div class="box">
-                    <p>Present today</p>
-                    <h2>—</h2>
-                    <small>Students</small>
-                </div>
-
-                <div class="box">
-                    <p>Absent today</p>
-                    <h2>—</h2>
-                    <small>Students</small>
-                </div>
-
-                <div class="box">
-                    <p>Late today</p>
-                    <h2>—</h2>
-                    <small>Students</small>
-                </div>
-
-                <div class="box">
-                    <p>Overall attendance</p>
-                    <h2>—</h2>
-                    <small>All recorded days</small>
+                    <h4 id="sidebarName">Lecturer</h4>
+                    <p id="sidebarUser">lecturer</p>
                 </div>
             </div>
 
-            <div class="bottom">
-                <div class="weekly">
-                    <h3>Weekly attendance</h3>
-                    <p>School-wide, Monday to Friday</p>
+            <a href="#" class="logout" id="logoutBtn">⇥ <span>Log out</span></a>
 
-                    <div class="days">
-                        <span>Mon</span>
-                        <span>Tue</span>
-                        <span>Wed</span>
-                        <span>Thu</span>
-                        <span>Fri</span>
+        </aside>
+
+
+        <main class="main-content">
+
+            <!-- DASHBOARD -->
+            <section class="page" id="page-dashboard">
+                <header class="page-header heading">
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p id="dashDate">Date not available</p>
+                    </div>
+                    <button class="btn blue" data-page="attendance">Mark attendance</button>
+                </header>
+
+                <div class="boxes">
+                    <div class="box"><p>Total students</p><h2 id="totalStudents">—</h2><small>Registered</small></div>
+                    <div class="box"><p>Total classes</p><h2 id="totalClasses">—</h2><small>With teachers assigned</small></div>
+                    <div class="box"><p>Present today</p><h2 id="presentToday">—</h2><small>Students</small></div>
+                    <div class="box"><p>Absent today</p><h2 id="absentToday">—</h2><small>Students</small></div>
+                    <div class="box"><p>Late today</p><h2 id="lateToday">—</h2><small>Students</small></div>
+                    <div class="box"><p>Overall attendance</p><h2 id="overall">—</h2><small>All recorded days</small></div>
+                </div>
+
+                <div class="bottom">
+                    <div class="card weekly">
+                        <h2>Weekly attendance</h2>
+                        <p>School-wide, Monday to Friday</p>
+                        <div class="days" id="weekChart"></div>
+                    </div>
+
+                    <div class="card alerts">
+                        <h2>Low-attendance alerts</h2>
+                        <p>Students below 75%</p>
+                        <div id="alertList"></div>
                     </div>
                 </div>
 
-                <div class="alerts">
-                    <h3>Low-attendance alerts</h3>
-                    <p>Students below 75%</p>
+                <div class="card">
+                    <h2>Today's class attendance</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Class</th><th>Teacher</th><th>Present</th><th>Absent</th><th>Late</th><th>Register</th></tr>
+                            </thead>
+                            <tbody id="dashClasses"></tbody>
+                        </table>
+                    </div>
+                    <p class="empty" id="dashEmpty">No classes yet</p>
+                </div>
+            </section>
 
-                    <div class="no-alert">
-                        No alerts
+
+            <!-- STUDENTS -->
+            <section class="page hidden" id="page-students">
+                <header class="page-header">
+                    <h1>Students</h1>
+                    <p id="studentCount">0 registered students</p>
+                </header>
+
+                <div class="card">
+                    <h2 id="stuFormTitle">Add a new student</h2>
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="stuId">Student ID</label>
+                            <input type="text" id="stuId" placeholder="e.g. 0325080001">
+                        </div>
+                        <div class="field">
+                            <label for="stuName">Full name</label>
+                            <input type="text" id="stuName" placeholder="e.g. Patrick Gyasi">
+                        </div>
+                        <div class="field">
+                            <label>Classes</label>
+                            <details class="dropdown" id="stuDropdown">
+                                <summary id="stuClassText">Select classes</summary>
+                                <div class="checks" id="stuClasses"></div>
+                            </details>
+                        </div>
+                    </div>
+                    <button class="btn blue" id="addStudentBtn">Add student</button>
+                    <button class="btn hidden" id="cancelStudentBtn">Cancel</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <h2>All students</h2>
+                        <input type="search" id="stuSearch" class="search" placeholder="Search by name, ID or class">
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>ID</th><th>Name</th><th>Class</th><th>Attendance</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="studentBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="empty" id="studentEmpty">No students yet</p>
+                </div>
+            </section>
+
+
+            <!-- CLASSES -->
+            <section class="page hidden" id="page-classes">
+                <header class="page-header">
+                    <h1>Classes</h1>
+                    <p>Create classes and assign teachers</p>
+                </header>
+
+                <div class="card">
+                    <h2 id="classFormTitle">Create a class</h2>
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="className">Class name</label>
+                            <input type="text" id="className" placeholder="e.g. Web App_1">
+                        </div>
+                        <div class="field">
+                            <label for="classTeacher">Teacher</label>
+                            <input type="text" id="classTeacher" placeholder="e.g. Mr. Yomewu">
+                        </div>
+                    </div>
+                    <button class="btn blue" id="addClassBtn">Create class</button>
+                    <button class="btn hidden" id="cancelClassBtn">Cancel</button>
+                </div>
+
+                <div class="card">
+                    <h2>All classes</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Class</th><th>Teacher</th><th>Students</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="classBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="empty" id="classEmpty">No classes yet</p>
+                </div>
+            </section>
+
+
+            <!-- MARK ATTENDANCE -->
+            <section class="page hidden" id="page-attendance">
+                <header class="page-header">
+                    <h1>Mark attendance</h1>
+                    <p>Pick a class and date, then set each student's status.</p>
+                </header>
+
+                <div class="card">
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="markClass">Class</label>
+                            <select id="markClass"></select>
+                        </div>
+                        <div class="field">
+                            <label for="markDate">Date</label>
+                            <input type="date" id="markDate">
+                        </div>
+                        <div class="field">
+                            <label for="markSearch">Search students</label>
+                            <input type="search" id="markSearch" placeholder="Name or student ID">
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
+
+                <div class="toolbar">
+                    <div>
+                        <span class="pill present">Present <strong id="cPresent">0</strong></span>
+                        <span class="pill absent">Absent <strong id="cAbsent">0</strong></span>
+                        <span class="pill late">Late <strong id="cLate">0</strong></span>
+                        <span class="pill excused">Excused <strong id="cExcused">0</strong></span>
+                    </div>
+                    <div>
+                        <button class="btn" id="markAllBtn">Mark all present</button>
+                        <button class="btn blue" id="saveAttBtn">Save attendance</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>No.</th><th>Student</th><th>Status</th><th>Note</th></tr>
+                            </thead>
+                            <tbody id="markBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="empty" id="markEmpty">No students to mark</p>
+                </div>
+
+                <div class="tip">
+                    Tip: tap "Mark all present" first, then change only the students who were absent, late or excused.
+                </div>
+            </section>
+
+
+            <!-- RECORDS -->
+            <section class="page hidden" id="page-records">
+                <header class="page-header">
+                    <h1>Attendance records</h1>
+                    <p>Look up past attendance and each student's history</p>
+                </header>
+
+                <div class="card">
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="recClass">Class</label>
+                            <select id="recClass"></select>
+                        </div>
+                        <div class="field">
+                            <label for="recFrom">From</label>
+                            <input type="date" id="recFrom">
+                        </div>
+                        <div class="field">
+                            <label for="recTo">To</label>
+                            <input type="date" id="recTo">
+                        </div>
+                        <div class="field">
+                            <label for="recStatus">Status</label>
+                            <select id="recStatus">
+                                <option value="">All statuses</option>
+                                <option value="present">Present</option>
+                                <option value="absent">Absent</option>
+                                <option value="late">Late</option>
+                                <option value="excused">Excused</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat"><span>Records</span><strong id="recTotal">0</strong></div>
+                        <div class="stat"><span class="blue-text">Present</span><strong id="recPresent">0</strong></div>
+                        <div class="stat"><span class="brown-text">Absent</span><strong id="recAbsent">0</strong></div>
+                        <div class="stat"><span class="purple-text">Late</span><strong id="recLate">0</strong></div>
+                        <div class="stat"><span>Excused</span><strong id="recExcused">0</strong></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Daily records</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Date</th><th>ID</th><th>Name</th><th>Class</th><th>Status</th><th>Note</th></tr>
+                            </thead>
+                            <tbody id="recBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="empty" id="recEmpty">No records found</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <h2>Student history</h2>
+                        <select id="historyStudent" class="search"></select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Date</th><th>Class</th><th>Status</th><th>Note</th></tr>
+                            </thead>
+                            <tbody id="historyBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="empty" id="historyEmpty">No student selected</p>
+                </div>
+            </section>
+
+
+            <!-- REPORTS -->
+            <section class="page hidden" id="page-reports">
+                <header class="page-header">
+                    <h1>Reports</h1>
+                    <p>Generate, export and print attendance reports</p>
+                </header>
+
+                <div class="card no-print">
+                    <div class="type-buttons" id="reportTypes">
+                        <button class="btn" data-type="daily">Daily</button>
+                        <button class="btn on" data-type="weekly">Weekly</button>
+                        <button class="btn" data-type="monthly">Monthly</button>
+                        <button class="btn" data-type="class">Class</button>
+                        <button class="btn" data-type="student">Individual student</button>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="field" id="repDateBox">
+                            <label for="repDate" id="repDateLabel">Any date in the week</label>
+                            <input type="date" id="repDate">
+                        </div>
+                        <div class="field hidden" id="repClassBox">
+                            <label for="repClass">Class</label>
+                            <select id="repClass"></select>
+                        </div>
+                        <div class="field hidden" id="repStudentBox">
+                            <label for="repStudent">Student</label>
+                            <select id="repStudent"></select>
+                        </div>
+                        <button class="btn blue" id="makeReportBtn">Generate report</button>
+                        <button class="btn" id="csvBtn">Export CSV</button>
+                        <button class="btn" id="printBtn">Print</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 id="repTitle">Weekly attendance report</h2>
+                    <p id="repRange">No date range</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>ID</th><th>Name</th><th>Class</th><th>Present</th><th>Absent</th><th>Late</th><th>Excused</th><th>Rate</th></tr>
+                            </thead>
+                            <tbody id="repBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="empty" id="repEmpty">Click "Generate report"</p>
+                </div>
+            </section>
+
+
+            <!-- BACKUP -->
+            <section class="page hidden" id="page-backup">
+                <header class="page-header">
+                    <h1>Backup &amp; restore</h1>
+                    <p>Keep a safe copy of your data, or bring an old copy back</p>
+                </header>
+
+                <div class="card">
+                    <div class="card-icon">⇩</div>
+                    <h2>Export data</h2>
+                    <p class="description">Download everything as one JSON file. Your login details are not included.</p>
+                    <ul>
+                        <li>Classes and teachers</li>
+                        <li>Students</li>
+                        <li>All attendance records and notes</li>
+                    </ul>
+                    <button class="btn blue" id="exportBtn">Export data (JSON)</button>
+                    <p class="filename" id="fileName"></p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">⇧</div>
+                    <h2>Import data</h2>
+                    <p class="description">Restore a backup file you exported earlier.</p>
+
+                    <div class="upload-area">
+                        <h3>Choose a backup file</h3>
+                        <p>Select a JSON backup file from your device.</p>
+                        <input type="file" id="backupFile" accept=".json,application/json">
+                    </div>
+
+                    <button class="btn blue" id="importBtn">Import backup</button>
+                    <p class="warning">Warning: Importing a backup may replace existing data.</p>
+                </div>
+            </section>
+
+
+            <!-- SETTINGS -->
+            <section class="page hidden" id="page-settings">
+                <header class="page-header">
+                    <h1>Settings</h1>
+                    <p>Manage your account and how the app looks</p>
+                </header>
+
+                <div class="settings">
+                    <div class="card">
+                        <h2>Account information</h2>
+                        <label for="setName">Full name</label>
+                        <input type="text" id="setName">
+                        <label for="setUser">Username</label>
+                        <input type="text" id="setUser">
+                        <label for="setEmail">Email</label>
+                        <input type="email" id="setEmail">
+                        <button class="btn blue" id="saveAccountBtn">Save account</button>
+                    </div>
+
+                    <div class="card">
+                        <h2>Change password</h2>
+                        <p class="warning">Note: the password is stored in this browser, not on a server.</p>
+                        <label for="pwOld">Current password</label>
+                        <input type="password" id="pwOld" placeholder="Enter current password">
+                        <label for="pwNew">New password (at least 6 characters)</label>
+                        <input type="password" id="pwNew" placeholder="Enter new password">
+                        <label for="pwConfirm">Confirm new password</label>
+                        <input type="password" id="pwConfirm" placeholder="Repeat new password">
+                        <button class="btn blue" id="changePwBtn">Update password</button>
+                    </div>
+
+                    <div class="card">
+                        <h2>Appearance</h2>
+                        <label class="check"><input type="checkbox" id="darkMode"> Dark mode</label>
+                    </div>
+                </div>
+            </section>
+
+        </main>
     </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
